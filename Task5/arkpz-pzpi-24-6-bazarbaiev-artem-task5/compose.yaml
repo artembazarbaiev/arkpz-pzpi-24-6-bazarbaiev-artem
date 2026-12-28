@@ -1,0 +1,29 @@
+name: smartscale-lab5
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: smartscale
+      POSTGRES_USER: scale
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - scale_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scale -d smartscale"]
+      interval: 3s
+      timeout: 4s
+      retries: 25
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:5182:8080"
+    environment:
+      ConnectionStrings__Scale: "Host=db;Database=smartscale;Username=scale;Password=${DB_PASSWORD}"
+      ScaleAdminKey: ${ADMIN_KEY:?Set ADMIN_KEY}
+      ScaleBackupKey: ${BACKUP_KEY:?Set BACKUP_KEY}
+      ScaleLab: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  scale_data:

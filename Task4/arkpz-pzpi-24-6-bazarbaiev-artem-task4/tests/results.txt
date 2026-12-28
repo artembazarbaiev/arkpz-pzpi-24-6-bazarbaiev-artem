@@ -1,0 +1,31 @@
+/accounts 201
+/scales 201
+/scales/9f05cba6-0777-4114-9aae-0f88f27c801e/sessions 201
+1 PASS 9 samples are insufficient
+2 PASS 10 pairs give 72 kg
+3 PASS lb display
+4 PASS spread 0.20 accepted; mean 72.020
+5 PASS spread over 0.20 rejected
+6 PASS invalid limit preserved
+7 PASS new limit accepted
+8 PASS new limit applied
+9 PASS individual overload rejected
+10 PASS invalid reference rejected
+11 PASS separate calibration
+12 PASS shifted zero and different slopes
+13 PASS duplicate blocked
+14 PASS empty platform unlocks
+15 PASS ready after unload
+16 PASS malformed session rejected
+17 PASS measurement queued
+18 PASS queue full and retry identical
+19 PASS wrong acknowledgement rejected
+{"id":"04c8b8e4-cfbb-4241-9a65-c6956f555dba","weighingId":"9042660a-4231-4741-aa90-34ef22c9bd78","kg":72.000,"takenUtc":"2026-12-28T15:39:04Z"}
+20 PASS created clears slot
+21 PASS replay clears slot
+/readings 201
+/readings 200
+/readings 200
+Verified: 1 record, kg = 72.0
+Copy this confirmation to the Serial Monitor:
+ACK 04c8b8e4-cfbb-4241-9a65-c6956f555dba 200

@@ -1,0 +1,4 @@
+HX711 Arduino Library
+Adafruit GFX Library
+Adafruit SSD1306
+Adafruit BusIO

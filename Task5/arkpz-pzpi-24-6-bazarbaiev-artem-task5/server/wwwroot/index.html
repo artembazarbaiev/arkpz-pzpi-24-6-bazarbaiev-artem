@@ -1,0 +1,60 @@
+<!doctype html><html lang="uk"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartScale · Лабораторія</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar">
+<strong><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#125749"/><path d="M7 16Q18 4 29 16M19 21l4-8" stroke="#dcffa3" fill="none" stroke-width="2.5"/><circle cx="18" cy="22" r="3" fill="white"/></svg>SmartScale</strong>
+<nav><button data-tab="home" class="active">Огляд</button><button data-tab="sensor">Ваги</button><button data-tab="admin">Керування</button></nav>
+<span class="flag" id="status">З’єднання…</span></div></header>
+<main class="wrap">
+<div class="intro"><div><small>SMARTSCALE &nbsp; / &nbsp; 05 &nbsp; • &nbsp; ТЕСТОВІ ДАНІ</small><h1 id="heading">Динаміка маси тіла</h1></div>
+<a href="/swagger/index.html" target="_blank" rel="noopener">Swagger API</a></div>
+<div id="error" role="alert" hidden></div>
+<section id="home">
+<div class="stats">
+<article class="dark"><label>Остання медіана</label><b id="last">—</b><span id="num"></span></article>
+<article><label>Середня маса</label><b id="mean">—</b><span>За днями з вимірюваннями</span></article>
+<article><label>Індекс маси тіла</label><b id="bmi">—</b><span>За останньою медіаною</span></article>
+<article><label>Зміна за добу</label><b id="slope">—</b><span>Лінійна регресія</span></article>
+</div>
+<div class="grid">
+<article><div class="row"><h2>Медіани за днями</h2><span class="pill">28 днів · UTC</span></div><div id="chart"></div><div class="legend"><i></i>Маса тіла, кг <em></em>Ціль</div></article>
+<article><h2>Прогноз досягнення цілі</h2><form id="goal">
+<div class="row"><label>Зріст, м<input id="height" type="number" step=".01" min=".3" max="3" value="1.80" required></label>
+<label>Ціль, кг<input id="target" type="number" step=".1" min=".1" max="300" value="71" required></label></div>
+<button>Оновити прогноз</button></form>
+<div class="note"><b id="date"></b><span id="reason"></span></div></article>
+</div>
+<article><div class="row"><h2>Історія вимірювань</h2><span id="total"></span></div><div id="history"></div></article>
+</section>
+<section id="sensor" hidden>
+<div class="grid">
+<article><div class="row"><h2>Дві опори HX711</h2><span class="pill">Модель ESP32 · C++</span></div>
+<div class="balance"><div>Опора A<strong id="da"></strong></div><div class="screen"><small id="stable">ОЧІКУВАННЯ</small><b id="value">—</b></div><div>Опора B<strong id="db"></strong></div></div>
+<form id="measure"><div class="row">
+<label>Опора A, кг<input type="number" id="a" value="36" min="0" max="50" step="0.01" required></label>
+<label>Опора B, кг<input type="number" id="b" value="36" min="0" max="50" step="0.01" required></label>
+<label>Одиниці<select id="units"><option>kg</option><option>lb</option></select></label></div>
+<div class="row"><label>Межа стабільності, кг<input type="number" id="limit" value=".20" min=".01" max="1" step=".01" required></label>
+<label>Стрибок останнього відліку, кг<input id="delta" type="number" value="0" min="0" max="1" step=".01" required></label></div>
+<button>Виміряти · 10 пар відліків</button></form>
+</article>
+<article><h2>Обмін із сервером</h2><p>Після стабілізації результат можна надіслати до PostgreSQL через API.</p>
+<button id="send" disabled>Надіслати запис</button><button class="light" id="repeat" disabled>Повторити той самий запит</button>
+<div id="receipt" aria-live="polite"></div><p id="count"></p></article></div>
+<article><h2>Пакет вимірювання</h2><pre id="payload">Немає запису для передавання</pre></article>
+</section>
+<section id="admin" hidden>
+<article id="access"><h2>Вхід адміністратора</h2><p>Введи значення ScaleAdminKey із локальної конфігурації.</p><form id="login"><input type="password" id="password" required autocomplete="off" placeholder="Ключ адміністратора"><button>Увійти</button></form></article>
+<div id="panel" hidden>
+<div class="grid"><article><div class="row"><h2>Правила прогнозу</h2><span class="pill">Для всіх профілів</span></div>
+<form id="settings"><div class="row">
+<label>Мінімум днів<input type="number" min="2" max="28" id="days" required></label>
+<label>Горизонт, діб<input type="number" min="1" max="90" id="horizon" required></label></div>
+<button>Зберегти правила</button></form>
+<div class="note" id="applied">Мінімальний проміжок між першою й останньою датами становить 14 діб.</div></article>
+<article><h2>Доступ до системи</h2><p>Поточний профіль і ваги SS-02</p><button class="light" id="user"></button><button class="light" id="scale"></button><button id="logout">Вийти з керування</button></article></div>
+<article><h2>Журнал адміністратора</h2><div id="events"></div></article></div>
+</section>
+<footer>SmartScale &nbsp; / &nbsp; ПЗПІ-24-6 &nbsp; · &nbsp; Артем Базарбаєв <span>Локальний стенд · UTC</span></footer>
+</main><script src="app.js"></script></html>

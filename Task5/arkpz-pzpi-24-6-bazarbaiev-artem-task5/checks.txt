@@ -1,0 +1,14 @@
+GET health 200
+POST lab/profile 200
+GET analysis?targetKg=71&heightM=1.8 200
+POST scales/f771f635-f3a6-415b-9ec0-4b1a07cb4afb/sessions 201
+POST lab/sample 401
+POST lab/sample 200
+POST lab/sample 200
+POST readings 201
+POST readings 200
+POST readings 409
+GET readings 200
+PASS: C++ scale -> HTTP -> PostgreSQL -> history; no duplicate
+Restart: same profile, 9 records before and after restarting ASP.NET Core. PASS
+Compose config: docker compose config --quiet, exit code 0. Container runtime not tested.

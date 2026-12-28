@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "SmartScale Lab 4",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hx711", "id": "left", "top": -85, "left": -340, "attrs": { "type": "50kg" } },
+    { "type": "wokwi-hx711", "id": "right", "top": -85, "left": 265, "attrs": { "type": "50kg" } },
+    { "type": "board-ssd1306", "id": "oled", "top": -190, "left": 0, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-pushbutton", "id": "zero", "top": 282, "left": -150, "attrs": { "color": "red", "label": "ZERO", "key": "Z" } },
+    { "type": "wokwi-pushbutton", "id": "unit", "top": 282, "left": 28, "attrs": { "color": "blue", "label": "UNIT", "key": "U" } },
+    { "type": "wokwi-pushbutton", "id": "save", "top": 282, "left": 210, "attrs": { "color": "green", "label": "SAVE", "key": "S" } }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["left:DT", "esp:32", "green", []],
+    ["left:SCK", "esp:33", "blue", []],
+    ["left:VCC", "esp:5V", "red", []],
+    ["left:GND", "esp:GND.1", "black", []],
+    ["right:DT", "esp:18", "green", []],
+    ["right:SCK", "esp:19", "blue", []],
+    ["right:VCC", "esp:5V", "red", []],
+    ["right:GND", "esp:GND.2", "black", []],
+    ["oled:GND", "esp:GND.2", "black", []],
+    ["oled:VCC", "esp:3V3", "red", []],
+    ["oled:SDA", "esp:21", "purple", []],
+    ["oled:SCL", "esp:22", "orange", []],
+    ["zero:1.l", "esp:25", "red", []],
+    ["unit:1.l", "esp:26", "blue", []],
+    ["save:1.l", "esp:27", "green", []],
+    ["zero:2.l", "esp:GND.1", "black", []],
+    ["unit:2.l", "esp:GND.1", "black", []],
+    ["save:2.l", "esp:GND.1", "black", []]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" }
+}
